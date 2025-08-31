@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registration Form</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <style>
+        body {
+            /* Professional background image */
+            background: url('https://images.unsplash.com/photo-1504384308090-c894fdcc538d?auto=format&fit=crop&w=1500&q=80') no-repeat center center fixed;
+            background-size: cover;
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+        }
+        .container {
+            background: rgba(255,255,255,0.95);
+            max-width: 370px;
+            margin: 60px auto;
+            padding: 35px 30px 25px 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 16px rgba(0,0,0,0.13);
+        }
+        h1 {
+            color: orange;
+            text-align: center;
+            margin-bottom: 25px;
+            letter-spacing: 1px;
+        }
+        .input-group {
+            display: flex;
+            align-items: center;
+            margin-bottom: 10px;
+            position: relative;
+        }
+        .input-group .icon {
+            background: #eee;
+            padding: 10px;
+            border-radius: 4px 0 0 4px;
+            border: 1px solid #ccc;
+            border-right: none;
+            color: #888;
+            min-width: 40px;
+            text-align: center;
+            font-size: 1.1em;
+        }
+        .input-group input {
+            flex: 1;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-left: none;
+            border-radius: 0 4px 4px 0;
+            outline: none;
+            font-size: 1em;
+            background: #f9f9f9;
+            transition: border 0.2s;
+        }
+        .input-group input:focus {
+            border-color: orange;
+        }
+        .input-group .show-password {
+            position: absolute;
+            right: 12px;
+            cursor: pointer;
+            color: #888;
+            font-size: 1.1em;
+            top: 50%;
+            transform: translateY(-50%);
+            z-index: 2;
+        }
+        .error {
+            color: red;
+            font-size: 0.92em;
+            min-height: 18px;
+            margin-bottom: 6px;
+            margin-left: 5px;
+        }
+        .btn-center {
+            display: flex;
+            justify-content: center;
+        }
+        button[type="submit"] {
+            background-color: orange;
+            color: #fff;
+            padding: 12px 32px;
+            border: none;
+            border-radius: 4px;
+            font-size: 1.1em;
+            cursor: pointer;
+            margin-top: 12px;
+            transition: background 0.2s;
+            letter-spacing: 1px;
+            font-weight: bold;
+            display: block;
+        }
+        button[type="submit"]:disabled {
+            background-color: #ccc;
+            cursor: not-allowed;
+        }
+        #successMessage {
+            display:none; 
+            color:green; 
+            margin-top:15px; 
+            text-align:center;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Registration Form</h1>
+        <form id="regForm" autocomplete="off">
+            <div class="input-group">
+                <span class="icon"><i class="fa fa-user"></i></span>
+                <input type="text" id="name" placeholder="Enter your name">
+            </div>
+            <span class="error" id="nameError"></span>
+            <div class="input-group">
+                <span class="icon"><i class="fa fa-envelope"></i></span>
+                <input type="email" id="email" placeholder="Enter your email">
+            </div>
+            <span class="error" id="emailError"></span>
+            <div class="input-group">
+                <span class="icon"><i class="fa fa-lock"></i></span>
+                <input type="password" id="password" placeholder="Enter your password">
+                <span class="show-password" id="togglePassword"><i class="fa fa-eye"></i></span>
+            </div>
+            <span class="error" id="passwordError"></span>
+            <div class="btn-center">
+                <button type="submit" id="submit" disabled>Submit</button>
+            </div>
+        </form>
+        <div id="successMessage">
+            Registration completed successfully!
+        </div>
+    </div>
+    <script>
+        const nameInput = document.getElementById("name");
+        const emailInput = document.getElementById("email");
+        const passwordInput = document.getElementById("password");
+        const submitBtn = document.getElementById("submit");
+
+        // Password show/hide toggle
+        const togglePassword = document.getElementById("togglePassword");
+        togglePassword.addEventListener("click", function () {
+            const type = passwordInput.type === "password" ? "text" : "password";
+            passwordInput.type = type;
+            this.innerHTML = type === "password" ? '<i class="fa fa-eye"></i>' : '<i class="fa fa-eye-slash"></i>';
+        });
+
+        function validateName() {
+            const name = nameInput.value.trim();
+            if (name === "") {
+                document.getElementById("nameError").textContent = "Name is required";
+                return false;
+            } else {
+                document.getElementById("nameError").textContent = "";
+                return true;
+            }
+        }
+
+        function validateEmail() {
+            const email = emailInput.value.trim();
+            const emailPattern = /^[^@\s]+@[^@\s]+\.[^@\s]+$/;
+            if (!emailPattern.test(email)) {
+                document.getElementById("emailError").textContent = "Invalid email";
+                return false;
+            } else {
+                document.getElementById("emailError").textContent = "";
+                return true;
+            }
+        }
+
+        function validatePassword() {
+            const password = passwordInput.value;
+            if (password.length < 6) {
+                document.getElementById("passwordError").textContent = "Password must be at least 6 characters";
+                return false;
+            } else {
+                document.getElementById("passwordError").textContent = "";
+                return true;
+            }
+        }
+
+        function validateForm() {
+            const validName = validateName();
+            const validEmail = validateEmail();
+            const validPassword = validatePassword();
+            submitBtn.disabled = !(validName && validEmail && validPassword);
+        }
+
+        nameInput.addEventListener("input", validateForm);
+        emailInput.addEventListener("input", validateForm);
+        passwordInput.addEventListener("input", validateForm);
+
+        document.getElementById("regForm").addEventListener("submit", function(event) {
+            event.preventDefault();
+            if (!submitBtn.disabled) {
+                document.getElementById("successMessage").style.display = "block";
+                // Optionally, reset the form: this.reset();
+                // submitBtn.disabled = true;
+            }
+        });
+    </script>
+</body>
+</html>
